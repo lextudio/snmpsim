@@ -10,13 +10,13 @@ import tempfile
 
 if sys.platform[:3] == "win":
     variation = [
-        os.path.join(os.environ["HOMEPATH"], "SNMP Simulator", "Variation"),
+        os.path.join(os.environ["USERPROFILE"], "SNMP Simulator", "Variation"),
         os.path.join(os.environ["APPDATA"], "SNMP Simulator", "Variation"),
         os.path.join(os.environ["PROGRAMFILES"], "SNMP Simulator", "Variation"),
         os.path.join(os.path.split(__file__)[0], "variation"),
     ]
     data = [
-        os.path.join(os.environ["HOMEPATH"], "SNMP Simulator", "Data"),
+        os.path.join(os.environ["USERPROFILE"], "SNMP Simulator", "Data"),
         os.path.join(os.environ["APPDATA"], "SNMP Simulator", "Data"),
         os.path.join(os.environ["PROGRAMFILES"], "SNMP Simulator", "Data"),
         os.path.join(os.path.split(__file__)[0], "data"),

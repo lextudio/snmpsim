@@ -6,6 +6,8 @@
 #
 import bz2
 
+from pyasn1.codec.ber import encoder
+from pyasn1.error import PyAsn1Error
 from pyasn1.type import univ
 
 from snmpsim import error
@@ -99,13 +101,21 @@ class SnmprecRecord(dump.DumpRecord):
         """
         if isinstance(value, univ.ObjectIdentifier):
             if not value.isValue:
-                raise error.SnmpsimError("OID value is not decodable")
+                raise error.BrokenRecordError("OID value is not decodable")
 
             if len(value) == 1:
-                return value.clone(tuple(value) + (0,))
+                value = value.clone(tuple(value) + (0,))
 
             if not len(value):
-                raise error.SnmpsimError("empty OID value")
+                raise error.BrokenRecordError("empty OID value")
+
+            # pyasn1 builds OIDs which BER cannot encode (`7.0`, `1.40`, ...) and
+            # only fails when the response is encoded, dropping it silently
+            try:
+                encoder.encode(value)
+
+            except PyAsn1Error as exc:
+                raise error.BrokenRecordError(f"OID value cannot be BER-encoded: {exc}")
 
         return value
 
@@ -132,9 +142,12 @@ class SnmprecRecord(dump.DumpRecord):
                 return oid, tag, self.coerce_value(self.grammar.TAG_MAP[tag](value))
 
         except Exception as exc:
-            raise error.SnmpsimError(
-                "value evaluation error for tag %r, value %r: %s" % (tag, value, exc)
-            )
+            # keep the kind of the error: only broken records may be skipped
+            raise (
+                error.BrokenRecordError
+                if isinstance(exc, error.BrokenRecordError)
+                else error.SnmpsimError
+            )("value evaluation error for tag %r, value %r: %s" % (tag, value, exc))
 
     def format_value(self, oid, value, **context):
         if "nohex" in context and context["nohex"]:

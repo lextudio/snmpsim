@@ -9,7 +9,7 @@ from pyasn1.codec.ber import encoder
 from pysnmp.hlapi.asyncio import *
 
 from snmpsim.commands.responder import main as responder_main
-from snmpsim.error import SnmpsimError
+from snmpsim.error import BrokenRecordError, SnmpsimError
 from snmpsim.record.snmprec import SnmprecRecord
 
 TIME_OUT = int(os.getenv("SNMPSIM_TEST_TIMEOUT", "15"))
@@ -85,6 +85,15 @@ def test_unencodable_oid_is_rejected():
         record.evaluate(b"1.3.6.1.2.1.47.1.1.1.1.3.3|6|\n")
 
 
+@pytest.mark.parametrize("value", ["3", "7", "1.40", "0.40", "3.0"])
+def test_oid_which_cannot_be_ber_encoded_is_rejected(value):
+    """pyasn1 builds such OIDs fine and only fails when encoding the response."""
+    record = SnmprecRecord()
+
+    with pytest.raises(BrokenRecordError):
+        record.evaluate(b"1.3.6.1.2.1.47.1.1.1.1.3.3|6|%s\n" % value.encode())
+
+
 @pytest.mark.asyncio
 async def test_short_oid_records_are_served(run_app_in_background):
     """A single-arc OID value is served, a broken one does not stop the walk.
@@ -130,6 +139,22 @@ async def test_short_oid_records_are_served(run_app_in_background):
             varBinds[0][1].prettyPrint()
             == "No Such Instance currently exists at this OID"
         )
+
+        # so are values which pass for an OID but cannot be BER-encoded
+        for broken in ("1.3.6.1.2.1.47.1.1.1.1.3.5", "1.3.6.1.2.1.47.1.1.1.1.3.6"):
+            errorIndication, errorStatus, errorIndex, varBinds = await get_cmd(
+                snmpEngine,
+                _auth_data(),
+                transport,
+                context,
+                ObjectType(ObjectIdentity(broken)),
+            )
+
+            assert errorIndication is None, f"Error: {errorIndication}"
+            assert (
+                varBinds[0][1].prettyPrint()
+                == "No Such Instance currently exists at this OID"
+            )
 
         # ... and it does not truncate the walk either
         all_results = []

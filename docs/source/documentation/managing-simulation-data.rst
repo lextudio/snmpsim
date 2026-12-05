@@ -179,3 +179,5 @@ Records reported as errors cannot be served at all. Such a record is
 answered with *noSuchInstance* on GET, and is stepped over on GETNEXT and
 GETBULK, so that a single broken record does not truncate the walk of
 everything behind it.
+Errors raised by variation modules are different: they may be transient,
+so they are never stepped over but reported to the client as before.

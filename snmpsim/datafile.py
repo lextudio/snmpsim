@@ -18,6 +18,7 @@ from pysnmp.smi.error import MibOperationError
 
 from snmpsim import log
 from snmpsim import variation
+from snmpsim.error import BrokenRecordError
 from snmpsim.error import NoDataNotification
 from snmpsim.error import SnmpsimError
 from snmpsim.record.search.database import RecordIndex
@@ -230,9 +231,12 @@ class DataFile(AbstractLayout):
                     log.error(f"data error at {self} for {text_oid}: {exc}")
 
                     # a broken record must not cut the walk short - step over
-                    # it so that the client still reaches the records behind
+                    # it so that the client still reaches the records behind.
+                    # Other errors (e.g. of a variation module, which may be
+                    # transient) are still reported to the client.
                     if (
-                        context.get("nextFlag")
+                        isinstance(exc, BrokenRecordError)
+                        and context.get("nextFlag")
                         and broken_records < self.max_broken_records
                     ):
                         broken_records += 1

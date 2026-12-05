@@ -10,6 +10,14 @@ class SnmpsimError(Exception):
     pass
 
 
+class BrokenRecordError(SnmpsimError):
+    """A recorded value which cannot be served, whatever the response asks for.
+
+    Unlike an error raised by a variation module, which may be transient, such
+    a record is broken for good, so a walk may safely step over it.
+    """
+
+
 class NoDataNotification(SnmpsimError):
     pass
 

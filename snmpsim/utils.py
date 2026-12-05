@@ -6,13 +6,18 @@
 #
 import asyncio
 import importlib
+import importlib.util
 import sys
 import threading
 
 import pysnmp
-import pysmi
 import pyasn1
 import snmpsim
+
+try:
+    import pysmi
+except ImportError:  # optional: only needed to compile MIBs
+    pysmi = None
 
 TITLE = """\
 SNMP Simulator version {}, written by Ilya Etingof <etingof@gmail.com>
@@ -21,7 +26,7 @@ Python interpreter: {}
 Documentation and support at https://www.pysnmp.com/snmpsim
 """.format(
     snmpsim.__version__,
-    pysmi.__version__,
+    pysmi.__version__ if pysmi else "not installed",
     pysnmp.__version__,
     pyasn1.__version__,
     sys.version,
@@ -35,6 +40,11 @@ def try_load(module, package=None):
 
     except ImportError:
         return
+
+
+def is_installed(module):
+    """Tell whether an (optional) module can be imported"""
+    return importlib.util.find_spec(module) is not None
 
 
 def split(val, sep):

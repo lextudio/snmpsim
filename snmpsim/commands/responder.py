@@ -852,6 +852,17 @@ configured automatically based on simulation data file paths relative to
                         )
                         return 1
 
+                    if PRIV_PROTOCOLS[
+                        v3_priv_protos[v3User]
+                    ] != config.USM_PRIV_NONE and not utils.is_installed(
+                        "cryptography"
+                    ):
+                        log.error(
+                            "privacy for USM user %s requires the cryptography "
+                            "package" % v3User
+                        )
+                        return 1
+
                     try:
                         config.add_v3_user(
                             snmp_engine,

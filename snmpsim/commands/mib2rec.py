@@ -392,9 +392,9 @@ def main():
 
     mib_view_controller = view.MibViewController(mib_builder)
 
-    compiler.addMibCompiler(mib_builder, sources=args.mib_sources)
-
     try:
+        compiler.addMibCompiler(mib_builder, sources=args.mib_sources)
+
         if isinstance(args.start_object, ObjectIdentity):
             args.start_object.resolveWithMib(mib_view_controller)
 

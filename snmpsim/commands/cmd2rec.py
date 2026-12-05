@@ -357,6 +357,14 @@ def main():
                 parser.print_usage(sys.stderr)
                 return 1
 
+        if PRIV_PROTOCOLS[
+            args.v3_priv_proto
+        ] != config.usmNoPrivProtocol and not utils.is_installed("cryptography"):
+            sys.stderr.write(
+                "ERROR: SNMPv3 privacy requires the cryptography package\r\n"
+            )
+            return 1
+
     proc_name = os.path.basename(sys.argv[0])
 
     try:
@@ -510,11 +518,13 @@ def main():
     if isinstance(args.start_object, ObjectIdentity) or isinstance(
         args.stop_object, ObjectIdentity
     ):
-        compiler.addMibCompiler(snmp_engine.getMibBuilder(), sources=args.mib_sources)
-
         mib_view_controller = view.MibViewController(snmp_engine.getMibBuilder())
 
         try:
+            compiler.addMibCompiler(
+                snmp_engine.getMibBuilder(), sources=args.mib_sources
+            )
+
             if isinstance(args.start_object, ObjectIdentity):
                 args.start_object.resolveWithMib(mib_view_controller)
 

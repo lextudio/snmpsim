@@ -109,7 +109,7 @@ class BaseJsonReporter(base.BaseReporter):
             try:
                 self.REPORTING_PERIOD = int(args[1])
 
-            except Exception as exc:
+            except Exception:
                 raise error.SnmpsimError(
                     "Malformed reports dumping period: %s" % args[1]
                 )

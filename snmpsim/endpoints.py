@@ -34,7 +34,8 @@ class TransportEndpointsBase:
 
 class IPv4TransportEndpoints(TransportEndpointsBase):
     def _addEndpoint(self, addr):
-        f = lambda h, p=161: (h, int(p))
+        def f(h, p=161):
+            return h, int(p)
 
         try:
             h, p = f(*addr.split(":"))

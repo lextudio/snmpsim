@@ -747,6 +747,19 @@ configured automatically based on simulation data file paths relative to
         "udpv6": args.transport_id_offset,
     }
 
+    # Per-engine settings; reset for every engine once its options are read
+    v3_engine_id = None
+    v3_context_engine_ids = []
+    data_dirs = []
+    local_max_var_binds = args.max_var_binds
+    v3_users = []
+    v3_auth_keys = {}
+    v3_auth_protos = {}
+    v3_priv_keys = {}
+    v3_priv_protos = {}
+    agent_udpv4_endpoints = []
+    agent_udpv6_endpoints = []
+
     for opt in snmp_args:
         if opt[0] in ("--v3-engine-id", "end-of-options"):
             if snmp_engine:

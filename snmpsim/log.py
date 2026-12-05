@@ -280,7 +280,10 @@ LEVELS_MAP = {
     "error": LOG_ERROR,
 }
 
-msg = lambda x: None
+
+def msg(x):
+    return None
+
 
 log_level = LOG_INFO
 

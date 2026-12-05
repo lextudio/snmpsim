@@ -53,7 +53,17 @@ class SnmprecGrammar(AbstractGrammar):
 
         else:
             if oid and tag:
-                return oid.strip(), tag.strip(), value.strip("\r\n\t")
+                tag = tag.strip()
+
+                # Escaped values spell out their bytes, so a trailing space
+                # is part of the value; elsewhere it is just padding.
+                if tag.endswith("e"):
+                    value = value.rstrip("\r\n")
+
+                else:
+                    value = value.rstrip()
+
+                return oid.strip(), tag, value
 
             raise error.SnmpsimError("broken record <%s>" % line)
 

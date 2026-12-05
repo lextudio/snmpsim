@@ -83,3 +83,5 @@ dev = [
 [tool.ruff.lint.per-file-ignores]
 # Variation modules run with names injected by the simulator at load time.
 "snmpsim/variation/*.py" = ["F403", "F405", "F821"]
+# The tests import the pysnmp API with a star import.
+"tests/*.py" = ["F403", "F405"]

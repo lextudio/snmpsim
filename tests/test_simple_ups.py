@@ -24,7 +24,7 @@ def setup_args():
         "responder.py",
         f"--data-dir={data_dir}",
         f"--agent-udpv4-endpoint=127.0.0.1:{PORT_NUMBER}",
-        f"--debug=all",
+        "--debug=all",
         f"--timeout={TIME_OUT}",
     ]
     # Set sys.argv to your test arguments

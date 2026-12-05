@@ -6,6 +6,7 @@
 #
 
 import os
+import sqlite3
 import sys
 
 from snmpsim import confdir
@@ -21,6 +22,46 @@ if dbm:
 else:
     dbm = utils.try_load("dbm")
     whichdb = dbm
+
+
+try:
+    import dbm.sqlite3 as _dbm_sqlite3
+
+except ImportError:  # Python < 3.13
+    _dbm_sqlite3 = None
+
+
+class _BatchedSqliteIndex:
+    """Write an index in the `dbm.sqlite3` format inside one transaction.
+
+    Since Python 3.13 `dbm.open()` creates `dbm.sqlite3` files, which commit
+    (and sync) every single write: indexing a large data file then takes
+    minutes. The file layout is the one `dbm.sqlite3` documents, so readers
+    (`dbm.open()`, `dbm.whichdb()`) are unaffected; only the build is batched.
+    """
+
+    _INSERT = (
+        "INSERT OR REPLACE INTO Dict (key, value) "
+        "VALUES (CAST(? AS BLOB), CAST(? AS BLOB))"
+    )
+
+    def __init__(self, path):
+        for db_file in (path, path + os.path.extsep + "db"):
+            if os.path.exists(db_file):
+                os.remove(db_file)
+
+        self._cx = sqlite3.connect(path, isolation_level=None)
+        self._cx.execute("PRAGMA journal_mode = OFF")
+        self._cx.execute("PRAGMA synchronous = OFF")
+        self._cx.execute(_dbm_sqlite3.BUILD_TABLE)
+        self._cx.execute("BEGIN")
+
+    def __setitem__(self, key, value):
+        self._cx.execute(self._INSERT, (key, value))
+
+    def close(self):
+        self._cx.execute("COMMIT")
+        self._cx.close()
 
 
 class RecordIndex:
@@ -114,7 +155,19 @@ class RecordIndex:
 
             errors = []
 
-            while open_flags:
+            if _dbm_sqlite3:  # the default backend since Python 3.13
+                try:
+                    db = _BatchedSqliteIndex(self._db_file)
+
+                except Exception as exc:
+                    raise error.SnmpsimError(
+                        "Failed to create %s for data file %s: %s"
+                        % (self._db_file, self._text_file, exc)
+                    )
+
+                open_flags = "batched"
+
+            while open_flags and open_flags != "batched":
                 try:
                     db = dbm.open(self._db_file, open_flags)
 
@@ -130,10 +183,11 @@ class RecordIndex:
                 else:
                     break
             else:
-                raise error.SnmpsimError(
-                    "Failed to create %s for data file "
-                    "%s: %s" % (self._db_file, self._text_file, "; ".join(errors))
-                )
+                if not open_flags:
+                    raise error.SnmpsimError(
+                        "Failed to create %s for data file "
+                        "%s: %s" % (self._db_file, self._text_file, "; ".join(errors))
+                    )
 
             try:
                 text = self._text_parser.open(self._text_file)

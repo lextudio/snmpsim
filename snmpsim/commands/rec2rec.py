@@ -220,13 +220,13 @@ def main():
         mib_view_controller = view.MibViewController(mib_builder)
 
         try:
-            compiler.addMibCompiler(mib_builder, sources=args.mib_sources)
+            compiler.add_mib_compiler(mib_builder, sources=args.mib_sources)
 
             if isinstance(args.start_oid, rfc1902.ObjectIdentity):
-                args.start_oid.resolveWithMib(mib_view_controller)
+                args.start_oid.resolve_with_mib(mib_view_controller)
 
             if isinstance(args.stop_oid, rfc1902.ObjectIdentity):
-                args.stop_oid.resolveWithMib(mib_view_controller)
+                args.stop_oid.resolve_with_mib(mib_view_controller)
 
         except PySnmpError as exc:
             sys.stderr.write("ERROR: %s\r\n" % exc)

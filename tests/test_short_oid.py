@@ -58,8 +58,8 @@ def _auth_data():
         "simulator",
         "auctoritas",
         "privatus",
-        authProtocol=usmHMACMD5AuthProtocol,
-        privProtocol=usmDESPrivProtocol,
+        authProtocol=USM_AUTH_HMAC96_MD5,
+        privProtocol=USM_PRIV_CBC56_DES,
     )
 
 

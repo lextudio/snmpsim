@@ -66,8 +66,8 @@ async def test_cisco_cpu_data(run_app_in_background, capsys):
             "simulator",
             "auctoritas",
             "privatus",
-            authProtocol=usmHMACMD5AuthProtocol,
-            privProtocol=usmDESPrivProtocol,
+            authProtocol=USM_AUTH_HMAC96_MD5,
+            privProtocol=USM_PRIV_CBC56_DES,
         )
 
         # Use bulkWalkCmd for walking CPU utilization values

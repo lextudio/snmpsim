@@ -124,14 +124,14 @@ def main():
         help="Logging level.",
     )
 
-    v1arch_group = parser.add_argument_group("SNMPv1/v2c parameters")
-
-    v1arch_group.add_argument(
+    parser.add_argument(
         "--protocol-version",
-        choices=["1", "2c"],
+        choices=["1", "2c", "3"],
         default="2c",
-        help="SNMPv1/v2c protocol version",
+        help="SNMP protocol version",
     )
+
+    v1arch_group = parser.add_argument_group("SNMPv1/v2c parameters")
 
     v1arch_group.add_argument(
         "--community", type=str, default="public", help="SNMP community name"
@@ -181,7 +181,7 @@ def main():
     )
 
     v3arch_group.add_argument(
-        "--v3-context-name", type=str, default="", help="SNMPv3 context engine ID"
+        "--v3-context-name", type=str, default="", help="SNMPv3 context name"
     )
 
     parser.add_argument(
@@ -460,9 +460,7 @@ def main():
                 args.v3_context_engine_id
                 and args.v3_context_engine_id.prettyPrint()
                 or "<default>",
-                args.v3_context_name
-                and args.v3_context_name.prettyPrint()
-                or "<default>",
+                args.v3_context_name or "<default>",
                 args.v3_user,
                 secLevel,
                 args.v3_auth_key is None and "<NONE>" or args.v3_auth_key,

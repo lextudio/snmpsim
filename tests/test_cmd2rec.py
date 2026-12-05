@@ -16,9 +16,18 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE_DIR, "data", "agent")
 
 
-@pytest.fixture
-def run_app_in_background():
+V3_RESPONDER_ARGS = [
+    "--v3-user=recorder",
+    "--v3-auth-key=authkey123",
+    "--v3-auth-proto=SHA",
+]
+
+
+@pytest.fixture(params=[[], V3_RESPONDER_ARGS], ids=["v2c", "v3"])
+def run_app_in_background(request):
     original_argv = sys.argv
+    # responders of earlier tests keep running, so every variant needs its own port
+    port = PORT_NUMBER + (100 if request.param else 0)
 
     def target():
         loop = asyncio.new_event_loop()
@@ -26,7 +35,8 @@ def run_app_in_background():
         sys.argv = [
             "responder.py",
             f"--data-dir={DATA_DIR}",
-            f"--agent-udpv4-endpoint=127.0.0.1:{PORT_NUMBER}",
+            *request.param,
+            f"--agent-udpv4-endpoint=127.0.0.1:{port}",
         ]
         try:
             responder_main()
@@ -40,27 +50,42 @@ def run_app_in_background():
     app_thread.start()
     # Allow some time for the application to initialize and run
     time.sleep(1)
-    yield
+    yield port
     sys.argv = original_argv
     app_thread.join(timeout=TIME_OUT)
 
 
 @pytest.mark.parametrize("mode", ["getnext", "getbulk"])
-def test_recording_an_agent(run_app_in_background, monkeypatch, tmp_path, mode):
+def test_recording_an_agent(
+    run_app_in_background, request, monkeypatch, tmp_path, mode
+):
     """Walking an agent produces a recording of everything it serves.
 
     pysnmp hands over one response per request and does not continue a walk
     on its own, so the recorder drives it; without that it used to write an
     empty file and hang forever.
     """
+    port = run_app_in_background
     output_file = tmp_path / "recorded.snmprec"
 
     argv = [
         "snmpsim-record-commands",
-        f"--agent-udpv4-endpoint=127.0.0.1:{PORT_NUMBER}",
-        "--community=public",
+        f"--agent-udpv4-endpoint=127.0.0.1:{port}",
         f"--output-file={output_file}",
     ]
+
+    if "v3" in request.node.callspec.id:
+        # the responder serves each data file as an SNMPv3 context named after it
+        argv += [
+            "--protocol-version=3",
+            "--v3-user=recorder",
+            "--v3-auth-key=authkey123",
+            "--v3-auth-proto=SHA",
+            "--v3-context-name=public",
+        ]
+
+    else:
+        argv.append("--community=public")
 
     if mode == "getbulk":
         argv.append("--use-getbulk")

@@ -130,7 +130,7 @@ def variate(oid, tag, value, **context):
         db_table = moduleContext["dbTable"]
 
     else:
-        log.info("SQL table not specified for OID " "%s" % (context["origOid"],))
+        log.info("SQL table not specified for OID %s" % (context["origOid"],))
         return context["origOid"], tag, context["errorStatus"]
 
     orig_oid = context["origOid"]
@@ -146,8 +146,7 @@ def variate(oid, tag, value, **context):
             text_value = str(context["origValue"])
 
         cursor.execute(
-            "select maxaccess,tag from %s where oid='%s'"
-            " limit 1" % (db_table, sql_oid)
+            "select maxaccess,tag from %s where oid='%s' limit 1" % (db_table, sql_oid)
         )
 
         resultset = cursor.fetchone()
@@ -196,7 +195,7 @@ def variate(oid, tag, value, **context):
                 return orig_oid, tag, context["errorStatus"]
 
         cursor.execute(
-            "select tag, value from %s where oid='%s' " "limit 1" % (db_table, sql_oid)
+            "select tag, value from %s where oid='%s' limit 1" % (db_table, sql_oid)
         )
 
         resultset = cursor.fetchone()
@@ -233,7 +232,7 @@ def record(oid, tag, value, **context):
 
     cursor = db_conn.cursor()
 
-    cursor.execute("select oid from %s where oid='%s' " "limit 1" % (db_table, sql_oid))
+    cursor.execute("select oid from %s where oid='%s' limit 1" % (db_table, sql_oid))
 
     if cursor.fetchone():
         cursor.execute(

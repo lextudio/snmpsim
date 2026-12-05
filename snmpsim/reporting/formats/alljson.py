@@ -120,8 +120,7 @@ class BaseJsonReporter(base.BaseReporter):
 
         except OSError as exc:
             raise error.SnmpsimError(
-                "Failed to create reports directory %s: "
-                "%s" % (self._reports_dir, exc)
+                "Failed to create reports directory %s: %s" % (self._reports_dir, exc)
             )
 
         self._metrics = NestingDict()
@@ -170,7 +169,7 @@ class BaseJsonReporter(base.BaseReporter):
             os.rename(fl.name, dump_path)
 
         except Exception as exc:
-            log.error("Failure while dumping metrics into " "%s: %s" % (dump_path, exc))
+            log.error("Failure while dumping metrics into %s: %s" % (dump_path, exc))
 
         self._metrics.clear()
 

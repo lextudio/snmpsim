@@ -59,7 +59,7 @@ def init(**context):
             raise error.SnmpsimError("SNMP snapshots directory not specified")
 
         if not os.path.exists(moduleContext["dir"]):
-            log.info("multiplex: creating " "%s..." % moduleContext["dir"])
+            log.info("multiplex: creating %s..." % moduleContext["dir"])
 
             os.makedirs(moduleContext["dir"])
 
@@ -293,9 +293,7 @@ def record(oid, tag, value, **context):
             moduleContext["filenum"] = 0
 
         if "iterations" in moduleContext and moduleContext["iterations"]:
-            log.info(
-                "multiplex: %s iterations " "remaining" % moduleContext["iterations"]
-            )
+            log.info("multiplex: %s iterations remaining" % moduleContext["iterations"])
 
             moduleContext["started"] = time.time()
             moduleContext["iterations"] -= 1

@@ -25,7 +25,7 @@ class DumpRecord(abstract.AbstractRecord):
 
         except Exception as exc:
             raise SnmpsimError(
-                "value evaluation error for tag %r, value %r: " "%s" % (tag, value, exc)
+                "value evaluation error for tag %r, value %r: %s" % (tag, value, exc)
             )
 
         # not all callers supply the context - just ignore it
@@ -55,7 +55,7 @@ class DumpRecord(abstract.AbstractRecord):
 
             except PyAsn1Error as exc:
                 raise SnmpsimError(
-                    "value evaluation for %s = %r failed: " "%s\r\n" % (oid, value, exc)
+                    "value evaluation for %s = %r failed: %s\r\n" % (oid, value, exc)
                 )
 
         return oid, value

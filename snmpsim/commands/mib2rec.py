@@ -424,7 +424,7 @@ def main():
             oid = ObjectIdentity(modName).resolveWithMib(mib_view_controller)
 
         except error.PySnmpError as exc:
-            sys.stderr.write("ERROR: failed on MIB %s: " "%s\r\n" % (modName, exc))
+            sys.stderr.write("ERROR: failed on MIB %s: %s\r\n" % (modName, exc))
             return 1
 
         hint = row_hint = ""
@@ -545,7 +545,7 @@ def main():
                     hint = ""
                     if not args.quiet:
                         hint += row_hint
-                        hint += "# Column %s::%s (type" " %s)\r\n" % (
+                        hint += "# Column %s::%s (type %s)\r\n" % (
                             mib_name,
                             sym_name,
                             node.syntax.__class__.__name__,
@@ -556,7 +556,7 @@ def main():
             elif isinstance(node, MibScalar):
                 hint = ""
                 if not args.row_hint:
-                    hint += "# Scalar %s::%s (type %s)" "\r\n" % (
+                    hint += "# Scalar %s::%s (type %s)\r\n" % (
                         mib_name,
                         sym_name,
                         node.syntax.__class__.__name__,

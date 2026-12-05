@@ -92,7 +92,7 @@ class RecordIndex:
                     elif not whichdb.whichdb(self._db_file):
                         index_needed = True
                         log.info(
-                            "Unsupported index format, rebuilding " "index %s" % db_file
+                            "Unsupported index format, rebuilding index %s" % db_file
                         )
 
                 else:
@@ -176,7 +176,7 @@ class RecordIndex:
                             pass
 
                     raise error.SnmpsimError(
-                        "Data error at %s:%d:" " %s" % (self._text_file, line_no, exc)
+                        "Data error at %s:%d: %s" % (self._text_file, line_no, exc)
                     )
 
                 if validate_data:
@@ -203,9 +203,7 @@ class RecordIndex:
                         )
 
                     except Exception as exc:
-                        log.info(
-                            "ERROR at line %s, value %r: " "%s" % (line_no, val, exc)
-                        )
+                        log.info("ERROR at line %s, value %r: %s" % (line_no, val, exc))
 
                 # for lines serving subtrees, type is empty in tag field
                 db[oid] = "%d,%d,%d" % (offset, tag[0] == ":", prev_offset)

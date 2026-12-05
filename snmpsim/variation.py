@@ -95,7 +95,7 @@ class SnmprecRecordMixIn:
                 )
 
                 raise SnmpsimError(
-                    'Variation module "%s" referenced but not ' "loaded\r\n" % mod_name
+                    'Variation module "%s" referenced but not loaded\r\n' % mod_name
                 )
 
         if not mod_name:
@@ -136,7 +136,7 @@ class SnmprecRecordMixIn:
 
             except PyAsn1Error as exc:
                 raise SnmpsimError(
-                    "value evaluation for %s = %r failed: " "%s\r\n" % (oid, value, exc)
+                    "value evaluation for %s = %r failed: %s\r\n" % (oid, value, exc)
                 )
 
         return oid, value
@@ -190,8 +190,7 @@ def load_variation_modules(search_path, modules_options):
 
     for variation_modules_dir in search_path:
         log.info(
-            'Scanning "%s" directory for variation '
-            "modules..." % variation_modules_dir
+            'Scanning "%s" directory for variation modules...' % variation_modules_dir
         )
 
         if not os.path.exists(variation_modules_dir):
@@ -234,7 +233,7 @@ def load_variation_modules(search_path, modules_options):
 
                 except Exception as exc:
                     log.error(
-                        'Variation module "%s" execution failure: ' "%s" % (mod, exc)
+                        'Variation module "%s" execution failure: %s' % (mod, exc)
                     )
                     return 1
 
@@ -264,7 +263,7 @@ def initialize_variation_modules(variation_modules, mode):
         for handler in ("init", "variate", "shutdown"):
             if handler not in body:
                 log.error(
-                    'missing "%s" handler at variation module ' '"%s"' % (handler, name)
+                    'missing "%s" handler at variation module "%s"' % (handler, name)
                 )
                 return 1
 

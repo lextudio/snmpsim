@@ -169,7 +169,7 @@ class DataFile(AbstractLayout):
 
                     except KeyError:
                         log.error(
-                            "data error for %s at %s, index " "broken?" % (self, _oid)
+                            "data error for %s at %s, index broken?" % (self, _oid)
                         )
                         line = ""  # fatal error
 

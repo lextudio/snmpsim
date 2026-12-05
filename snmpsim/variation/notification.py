@@ -160,9 +160,7 @@ def variate(oid, tag, value, **context):
             return oid, tag, context["origValue"]
 
     if args["op"] not in ("get", "set", "any", "*"):
-        log.info(
-            "notification: unknown SNMP request type configured: " "%s" % args["op"]
-        )
+        log.info("notification: unknown SNMP request type configured: %s" % args["op"])
         return context["origOid"], tag, context["errorStatus"]
 
     if (
@@ -188,7 +186,7 @@ def variate(oid, tag, value, **context):
                 authProtocol = usmNoAuthProtocol
 
             else:
-                log.info("notification: unknown auth proto " "%s" % args["authproto"])
+                log.info("notification: unknown auth proto %s" % args["authproto"])
                 return context["origOid"], tag, context["errorStatus"]
 
             if args["privproto"] == "des":
@@ -201,9 +199,7 @@ def variate(oid, tag, value, **context):
                 privProtocol = usmNoPrivProtocol
 
             else:
-                log.info(
-                    "notification: unknown privacy proto " "%s" % args["privproto"]
-                )
+                log.info("notification: unknown privacy proto %s" % args["privproto"])
                 return context["origOid"], tag, context["errorStatus"]
 
             authData = UsmUserData(
@@ -219,9 +215,7 @@ def variate(oid, tag, value, **context):
             return context["origOid"], tag, context["errorStatus"]
 
         if "host" not in args:
-            log.info(
-                "notification: target hostname not configured for " "OID %s" % (oid,)
-            )
+            log.info("notification: target hostname not configured for OID %s" % (oid,))
             return context["origOid"], tag, context["errorStatus"]
 
         if args["proto"] == "udp":

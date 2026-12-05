@@ -96,7 +96,7 @@ class SnmprecRecord(dump.DumpRecord):
 
         except Exception as exc:
             raise error.SnmpsimError(
-                "value evaluation error for tag %r, value " "%r: %s" % (tag, value, exc)
+                "value evaluation error for tag %r, value %r: %s" % (tag, value, exc)
             )
 
     def format_value(self, oid, value, **context):

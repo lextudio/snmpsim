@@ -330,7 +330,7 @@ def main():
     parser.add_argument(
         "--force-index-rebuild",
         action="store_true",
-        help="Rebuild simulation data files indices even if they seem " "up to date",
+        help="Rebuild simulation data files indices even if they seem up to date",
     )
 
     parser.add_argument(
@@ -360,8 +360,7 @@ def main():
     parser.add_argument(
         "--v3-only",
         action="store_true",
-        help="Trip legacy SNMP v1/v2c support to gain a little lesser memory "
-        "footprint",
+        help="Trip legacy SNMP v1/v2c support to gain a little lesser memory footprint",
     )
 
     parser.add_argument(
@@ -376,7 +375,7 @@ def main():
         "--max-var-binds",
         type=int,
         default=64,
-        help="Maximum number of variable bindings to include in a single " "response",
+        help="Maximum number of variable bindings to include in a single response",
     )
 
     parser.add_argument(
@@ -512,8 +511,7 @@ configured automatically based on simulation data file paths relative to
     _, unknown_args = snmp_helper.parse_known_args(unparsed_args)
     if unknown_args:
         sys.stderr.write(
-            "ERROR: Unknown command-line parameter(s) "
-            "%s\r\n" % " ".join(unknown_args)
+            "ERROR: Unknown command-line parameter(s) %s\r\n" % " ".join(unknown_args)
         )
         snmp_helper.print_usage(sys.stderr)
         return 1
@@ -535,7 +533,7 @@ configured automatically based on simulation data file paths relative to
 
     if name:
         sys.stderr.write(
-            "ERROR: Non-paired command-line key-value parameter " "%s\r\n" % name
+            "ERROR: Non-paired command-line key-value parameter %s\r\n" % name
         )
         snmp_helper.print_usage(sys.stderr)
         return 1
@@ -565,7 +563,7 @@ configured automatically based on simulation data file paths relative to
 
         except Exception as exc:
             sys.stderr.write(
-                "ERROR: file %s opening failure: " "%s\r\n" % (args.args_from_file, exc)
+                "ERROR: file %s opening failure: %s\r\n" % (args.args_from_file, exc)
             )
             snmp_helper.print_usage(sys.stderr)
             return 1
@@ -608,7 +606,7 @@ configured automatically based on simulation data file paths relative to
 
         except OSError as exc:
             log.error(
-                'failed to create cache directory "%s": ' "%s" % (confdir.cache, exc)
+                'failed to create cache directory "%s": %s' % (confdir.cache, exc)
             )
             return 1
 
@@ -815,8 +813,7 @@ configured automatically based on simulation data file paths relative to
 
                     elif v3User in v3_auth_protos:
                         log.error(
-                            "auth protocol configured without key for user "
-                            "%s" % v3User
+                            "auth protocol configured without key for user %s" % v3User
                         )
                         return 1
 
@@ -872,7 +869,7 @@ configured automatically based on simulation data file paths relative to
                         )
 
                     except error.PySnmpError as exc:
-                        log.error("bad USM values for user %s: " "%s" % (v3User, exc))
+                        log.error("bad USM values for user %s: %s" % (v3User, exc))
                         return 1
 
                     log.info("SNMPv3 USM SecurityName: %s" % v3User)
@@ -1100,7 +1097,7 @@ configured automatically based on simulation data file paths relative to
 
                     except Exception as exc:
                         log.error(
-                            'Variation module "%s" shutdown FAILED: ' "%s" % (name, exc)
+                            'Variation module "%s" shutdown FAILED: %s' % (name, exc)
                         )
 
                     else:

@@ -138,8 +138,7 @@ def variate(oid, tag, value, **context):
         if "evalsha" in settings:
             if not dbConn.script_exists(settings["evalsha"]):
                 log.info(
-                    "redis: lua script %s does not exist "
-                    "at Redis" % settings["evalsha"]
+                    "redis: lua script %s does not exist at Redis" % settings["evalsha"]
                 )
                 return context["origOid"], tag, context["errorStatus"]
 

@@ -281,7 +281,7 @@ def main():
                 if args.ignore_broken_records:
                     if not args.quiet:
                         sys.stderr.write(
-                            "# Skipping broken record <%s>: " "%s\r\n" % (line, exc)
+                            "# Skipping broken record <%s>: %s\r\n" % (line, exc)
                         )
                     broken_count += 1
                     continue
@@ -289,7 +289,7 @@ def main():
                 else:
                     if not args.quiet:
                         sys.stderr.write(
-                            "ERROR: broken record <%s>: " "%s\r\n" % (line, exc)
+                            "ERROR: broken record <%s>: %s\r\n" % (line, exc)
                         )
 
                     return 1
@@ -314,9 +314,7 @@ def main():
         if args.deduplicate_records:
             if record[0] in unique_indices:
                 if not args.quiet:
-                    sys.stderr.write(
-                        "# Skipping duplicate record " "<%s>\r\n" % record[0]
-                    )
+                    sys.stderr.write("# Skipping duplicate record <%s>\r\n" % record[0])
 
                 duplicate_count += 1
 

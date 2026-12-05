@@ -23,14 +23,12 @@ def test_index_roundtrip(tmp_path, monkeypatch):
         index.close()
 
     assert dbm.whichdb(index._db_file)
+
     # unchanged data file: the existing index is recognised, not rebuilt
-    mtime = os.stat(
-        index._db_file if os.path.exists(index._db_file) else index._db_file + ".db"
-    ).st_mtime
+    # (some backends spread an index over several files, so look at all of them)
+    def snapshot():
+        return {f.name: f.stat().st_mtime_ns for f in tmp_path.iterdir()}
+
+    before = snapshot()
     RecordIndex(str(data), SnmprecRecord()).create()
-    assert (
-        mtime
-        == os.stat(
-            index._db_file if os.path.exists(index._db_file) else index._db_file + ".db"
-        ).st_mtime
-    )
+    assert snapshot() == before

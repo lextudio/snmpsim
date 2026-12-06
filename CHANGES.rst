@@ -1,4 +1,15 @@
-.. current-version: 1.2.2 (managed by bump2version)
+.. current-version: 1.3.0 (managed by bump2version)
+
+Revision 1.3.0, released on Dec 05, 2026
+----------------------------------------
+
+- Required Python 3.11.5 and pysnmp 7.1.35. pysmi and cryptography are now
+  optional, with clear errors when missing.
+- Fixed the responder (including the lite one), GETBULK responses, short OID
+  values, daemon mode, and the recorders (also over SNMPv3).
+- Fixed trailing spaces in escaped values, the numeric module options and the
+  Windows data directories.
+- Sped up record index building on Python 3.13 and later.
 
 Revision 1.2.2, released on Apr 26, 2026
 ----------------------------------------
